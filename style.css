@@ -1,0 +1,186 @@
+/* ---------- Page layout ---------- */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1e2a3a;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1e2a3a;
+}
+
+.card {
+  width: 90%;
+  max-width: 600px;
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 1.6rem;
+}
+
+#progress {
+  color: #667;
+  font-weight: bold;
+}
+
+/* ---------- Score and streak bar ---------- */
+#stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e1e8f2;
+}
+
+/* ---------- End screen ---------- */
+#end-screen .final-score {
+  font-size: 1.6rem;
+}
+
+#end-screen p {
+  font-size: 1.2rem;
+}
+
+/* ---------- Setup screen ---------- */
+.setting {
+  margin-bottom: 1.25rem;
+}
+
+.setting-label {
+  display: block;
+  margin: 0 0 0.5rem;
+  font-weight: bold;
+}
+
+.choice-group {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.choice-group button {
+  min-width: 5.5rem;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  border: 2px solid #c5cdd8;
+  border-radius: 8px;
+  background: #f3f6fa;
+  color: #1e2a3a;
+  cursor: pointer;
+}
+
+.choice-group button:hover {
+  background: #e1e8f2;
+}
+
+/* The currently chosen option in each group */
+.choice-group button.selected {
+  background: #2e6fd6;
+  border-color: #2e6fd6;
+  color: #ffffff;
+}
+
+#category {
+  padding: 0.6rem;
+  font-size: 1rem;
+  border: 2px solid #c5cdd8;
+  border-radius: 8px;
+  min-width: 16rem;
+}
+
+#setup-message {
+  min-height: 1.5em;
+  font-weight: bold;
+}
+
+/* ---------- Main action buttons (Start Game, Play Again) ---------- */
+.primary-button {
+  margin-top: 1rem;
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  background: #2e6fd6;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #2459ad;
+}
+
+/* Greyed out while questions are loading */
+.primary-button:disabled {
+  background: #9aa8bb;
+  cursor: default;
+}
+
+#timer {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0.25rem 0;
+  min-height: 1.2em;
+}
+
+/* Turns the timer red for the last few seconds */
+#timer.low {
+  color: #d64545;
+}
+
+#question {
+  font-size: 1.3rem;
+  min-height: 3em;
+}
+
+#message {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* ---------- Answer buttons (2 x 2 grid) ---------- */
+#answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+#answers button {
+  padding: 1rem;
+  font-size: 1rem;
+  border: 2px solid #c5cdd8;
+  border-radius: 8px;
+  background: #f3f6fa;
+  color: #1e2a3a;
+  cursor: pointer;
+}
+
+#answers button:hover:not(:disabled) {
+  background: #e1e8f2;
+}
+
+/* Disabled buttons can't be clicked, but keep full color */
+#answers button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+/* ---------- Feedback colors ---------- */
+#answers button.correct {
+  background: #2e9e4f;
+  border-color: #2e9e4f;
+  color: #ffffff;
+}
+
+#answers button.wrong {
+  background: #d64545;
+  border-color: #d64545;
+  color: #ffffff;
+}
