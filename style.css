@@ -82,8 +82,8 @@ h1 {
 
 /* The currently chosen option in each group */
 .choice-group button.selected {
-  background: #2e6fd6;
-  border-color: #2e6fd6;
+  background: #1e2a3a; /* same as the page background */
+  border-color: #1e2a3a;
   color: #ffffff;
 }
 
