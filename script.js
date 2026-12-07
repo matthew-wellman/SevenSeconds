@@ -21,6 +21,7 @@ const setupScreenEl = document.getElementById("setup-screen");
 const amountChoicesEl = document.getElementById("amount-choices");
 const difficultyChoicesEl = document.getElementById("difficulty-choices");
 const categorySelect = document.getElementById("category");
+const themeChoicesEl = document.getElementById("theme-choices");
 const startButton = document.getElementById("start-button");
 const setupMessageEl = document.getElementById("setup-message");
 const gameScreenEl = document.getElementById("game-screen");
@@ -56,23 +57,58 @@ let deadline = 0;     // the exact time (in ms) when this question runs out
 let answered = false; // true once the player answers OR time runs out
 
 // ===== Setup screen: choice buttons =====
+// Highlights one button in a group and un-highlights the others.
+function markSelected(groupEl, chosenButton) {
+  groupEl.querySelectorAll("button").forEach(function (button) {
+    const isChosen = button === chosenButton;
+    button.classList.toggle("selected", isChosen);
+    button.setAttribute("aria-pressed", isChosen ? "true" : "false");
+  });
+}
+
 // Makes a group of buttons act like "pick one": clicking a button highlights
-// it, un-highlights the others, and saves its value into settings[settingName].
-function setUpChoiceGroup(groupEl, settingName) {
-  const buttons = groupEl.querySelectorAll("button");
-
-  buttons.forEach(function (button) {
+// it and passes its value (from data-value="...") to onChoose.
+function setUpChoiceGroup(groupEl, onChoose) {
+  groupEl.querySelectorAll("button").forEach(function (button) {
     button.addEventListener("click", function () {
-      buttons.forEach(function (other) {
-        other.classList.remove("selected");
-        other.setAttribute("aria-pressed", "false");
-      });
-      button.classList.add("selected");
-      button.setAttribute("aria-pressed", "true");
-
-      settings[settingName] = button.dataset.value; // from data-value="..."
+      markSelected(groupEl, button);
+      onChoose(button.dataset.value);
     });
   });
+}
+
+// ===== Setup screen: color theme =====
+// style.css defines the themes; setting data-theme on <html> switches to one.
+// The choice is saved in the browser (localStorage) for next time.
+const THEME_STORAGE_KEY = "seven-seconds-theme";
+const DEFAULT_THEME = "gray";
+
+function applyTheme(themeName) {
+  document.documentElement.dataset.theme = themeName;
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, themeName);
+  } catch (error) {
+    // Some private-browsing modes block storage; the theme still works for now.
+  }
+}
+
+// Picks the saved theme (or gray) when the page loads.
+function loadSavedTheme() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem(THEME_STORAGE_KEY);
+  } catch (error) {
+    // Storage blocked: fall back to the default.
+  }
+
+  // Only accept a name that matches one of the swatch buttons.
+  const buttons = Array.from(themeChoicesEl.querySelectorAll("button"));
+  const button =
+    buttons.find(function (b) { return b.dataset.value === saved; }) ||
+    buttons.find(function (b) { return b.dataset.value === DEFAULT_THEME; });
+
+  markSelected(themeChoicesEl, button);
+  applyTheme(button.dataset.value);
 }
 
 // ===== Setup screen: category dropdown =====
@@ -395,6 +431,12 @@ playAgainButton.addEventListener("click", function () {
 });
 
 // ===== When the page loads =====
-setUpChoiceGroup(amountChoicesEl, "amount");
-setUpChoiceGroup(difficultyChoicesEl, "difficulty");
+setUpChoiceGroup(amountChoicesEl, function (value) {
+  settings.amount = value;
+});
+setUpChoiceGroup(difficultyChoicesEl, function (value) {
+  settings.difficulty = value;
+});
+setUpChoiceGroup(themeChoicesEl, applyTheme);
+loadSavedTheme();
 loadCategories();

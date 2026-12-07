@@ -1,3 +1,62 @@
+/* ---------- Color themes ----------
+   Each theme sets four colors:
+     --page-bg       the background around the card
+     --accent        selected buttons and the Start Game / Play Again buttons
+     --accent-hover  the accent color when the mouse is over a button
+     --accent-text   text on accent-colored buttons
+   Gray is the default. script.js picks a theme by setting
+   data-theme="..." on the <html> element. Each theme swatch button also
+   carries data-theme, so it shows its own theme's color. */
+:root,
+[data-theme="gray"] {
+  --page-bg: #1e2a3a;
+  --accent: #1e2a3a;
+  --accent-hover: #34465c;
+  --accent-text: #ffffff;
+}
+
+[data-theme="yellow"] {
+  --page-bg: #7a5c00;
+  --accent: #f5c518;
+  --accent-hover: #ddb000;
+  --accent-text: #1e2a3a; /* dark text: white is hard to read on yellow */
+}
+
+[data-theme="blue"] {
+  --page-bg: #1b3a6b;
+  --accent: #2e6fd6;
+  --accent-hover: #2459ad;
+  --accent-text: #ffffff;
+}
+
+[data-theme="green"] {
+  --page-bg: #1d4d2c;
+  --accent: #2e8540;
+  --accent-hover: #246a33;
+  --accent-text: #ffffff;
+}
+
+[data-theme="red"] {
+  --page-bg: #5c1a1a;
+  --accent: #c62828;
+  --accent-hover: #a32020;
+  --accent-text: #ffffff;
+}
+
+[data-theme="orange"] {
+  --page-bg: #5a2a08;
+  --accent: #b8510b;
+  --accent-hover: #963f06;
+  --accent-text: #ffffff;
+}
+
+[data-theme="purple"] {
+  --page-bg: #3b1f5c;
+  --accent: #7b3fc4;
+  --accent-hover: #6531a5;
+  --accent-text: #ffffff;
+}
+
 /* ---------- Page layout ---------- */
 body {
   margin: 0;
@@ -5,7 +64,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #1e2a3a;
+  background: var(--page-bg);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   color: #1e2a3a;
 }
@@ -82,9 +141,33 @@ h1 {
 
 /* The currently chosen option in each group */
 .choice-group button.selected {
-  background: #1e2a3a; /* same as the page background */
-  border-color: #1e2a3a;
-  color: #ffffff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+/* Theme picker: a row of round color swatches */
+.theme-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.theme-choices button {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: var(--accent); /* each swatch has its own data-theme */
+  box-shadow: 0 0 0 2px #c5cdd8;
+  cursor: pointer;
+}
+
+/* The chosen theme gets a thick dark ring */
+.theme-choices button.selected {
+  box-shadow: 0 0 0 3px #1e2a3a;
 }
 
 #category {
@@ -108,18 +191,19 @@ h1 {
   font-weight: bold;
   border: none;
   border-radius: 8px;
-  background: #2e6fd6;
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--accent-text);
   cursor: pointer;
 }
 
 .primary-button:hover:not(:disabled) {
-  background: #2459ad;
+  background: var(--accent-hover);
 }
 
-/* Greyed out while questions are loading */
+/* Greyed out while questions are loading (same in every theme) */
 .primary-button:disabled {
   background: #9aa8bb;
+  color: #ffffff;
   cursor: default;
 }
 

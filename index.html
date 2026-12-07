@@ -44,6 +44,21 @@
         </select>
       </div>
 
+      <!-- Each swatch's data-theme makes it show that theme's color (see style.css).
+           script.js marks the saved theme as selected when the page loads. -->
+      <div class="setting">
+        <p class="setting-label" id="theme-label">Color theme</p>
+        <div class="theme-choices" id="theme-choices" role="group" aria-labelledby="theme-label">
+          <button type="button" data-value="gray" data-theme="gray" aria-label="Gray theme" title="Gray"></button>
+          <button type="button" data-value="yellow" data-theme="yellow" aria-label="Yellow theme" title="Yellow"></button>
+          <button type="button" data-value="blue" data-theme="blue" aria-label="Blue theme" title="Blue"></button>
+          <button type="button" data-value="green" data-theme="green" aria-label="Green theme" title="Green"></button>
+          <button type="button" data-value="red" data-theme="red" aria-label="Red theme" title="Red"></button>
+          <button type="button" data-value="orange" data-theme="orange" aria-label="Orange theme" title="Orange"></button>
+          <button type="button" data-value="purple" data-theme="purple" aria-label="Purple theme" title="Purple"></button>
+        </div>
+      </div>
+
       <button type="button" id="start-button" class="primary-button">Start Game</button>
 
       <!-- "Loading…" or a friendly error message -->
