@@ -30,6 +30,8 @@ const scoreEl = document.getElementById("score");
 const streakEl = document.getElementById("streak");
 const finalScoreEl = document.getElementById("final-score");
 const finalCorrectEl = document.getElementById("final-correct");
+const highScoreValueEl = document.getElementById("high-score-value");
+const newHighScoreEl = document.getElementById("new-high-score");
 const playAgainButton = document.getElementById("play-again");
 const progressEl = document.getElementById("progress");
 const timerEl = document.getElementById("timer");
@@ -50,6 +52,7 @@ let currentIndex = 0; // which question we're on
 let score = 0;        // total points this game
 let streak = 0;       // correct answers in a row
 let correctCount = 0; // how many questions answered correctly
+let highScore = 0;    // best score ever; read from the browser when the page loads
 
 // ===== Timer state =====
 let timerId = null;   // the id from setInterval, so we can stop it
@@ -109,6 +112,34 @@ function loadSavedTheme() {
 
   markSelected(themeChoicesEl, button);
   applyTheme(button.dataset.value);
+}
+
+// ===== High score =====
+// The best score ever is saved in the browser (localStorage), so it's still
+// there after the page is closed. 0 means "no high score yet".
+const HIGH_SCORE_STORAGE_KEY = "seven-seconds-high-score";
+
+function loadHighScore() {
+  try {
+    const saved = Number(localStorage.getItem(HIGH_SCORE_STORAGE_KEY));
+    // Ignore anything that isn't a sensible whole number.
+    return Number.isInteger(saved) && saved > 0 ? saved : 0;
+  } catch (error) {
+    return 0; // storage blocked (e.g. some private-browsing modes)
+  }
+}
+
+function saveHighScore(newHighScore) {
+  try {
+    localStorage.setItem(HIGH_SCORE_STORAGE_KEY, String(newHighScore));
+  } catch (error) {
+    // Storage blocked: it still shows until the page is closed.
+  }
+}
+
+// Shows the high score at the top of the start page.
+function showHighScore(highScore) {
+  highScoreValueEl.textContent = highScore > 0 ? highScore : "None yet";
 }
 
 // ===== Setup screen: category dropdown =====
@@ -379,6 +410,15 @@ function showEndScreen() {
   finalScoreEl.textContent = score;
   finalCorrectEl.textContent = correctCount + " / " + questions.length;
 
+  // Beat the old best? Save it and celebrate. (A tie doesn't count.)
+  const isNewHighScore = score > highScore;
+  if (isNewHighScore) {
+    highScore = score;
+    saveHighScore(highScore);
+    showHighScore(highScore);
+  }
+  newHighScoreEl.hidden = !isNewHighScore;
+
   showScreen("end");
 }
 
@@ -439,4 +479,6 @@ setUpChoiceGroup(difficultyChoicesEl, function (value) {
 });
 setUpChoiceGroup(themeChoicesEl, applyTheme);
 loadSavedTheme();
+highScore = loadHighScore();
+showHighScore(highScore);
 loadCategories();

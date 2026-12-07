@@ -178,6 +178,23 @@ h1 {
   min-width: 16rem;
 }
 
+/* High score badge at the top of the start page, in the theme's colors */
+.high-score {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 1.1rem;
+}
+
+/* "New high score!" on the end screen */
+#end-screen .new-high-score {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
 #setup-message {
   min-height: 1.5em;
   font-weight: bold;
