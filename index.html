@@ -14,6 +14,9 @@
 
     <!-- ===== Setup screen (shown first, and after Play Again) ===== -->
     <section id="setup-screen">
+      <!-- Best score so far, saved in the browser. script.js fills it in. -->
+      <p id="high-score" class="high-score">High score: <strong id="high-score-value">None yet</strong></p>
+
       <h2>New Game</h2>
 
       <!-- Each group's buttons carry their value in "data-value".
@@ -95,6 +98,8 @@
       <h2>Game Over</h2>
       <p class="final-score">Final score: <strong id="final-score">0</strong></p>
       <p>Correct: <strong id="final-correct">0 / 0</strong></p>
+      <!-- Shown only when this game beat the saved high score -->
+      <p id="new-high-score" class="new-high-score" hidden>New high score!</p>
       <button type="button" id="play-again" class="primary-button">Play Again</button>
     </section>
   </main>
